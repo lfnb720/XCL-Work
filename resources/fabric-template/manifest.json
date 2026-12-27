@@ -1,0 +1,143 @@
+{
+  "schemaVersion": 1,
+  "verifiedAt": "2026-12-27",
+  "target": {
+    "minecraft": "1.20.1",
+    "loader": "fabric",
+    "java": 17,
+    "mappings": "yarn"
+  },
+  "versions": {
+    "minecraft_version": "1.20.1",
+    "yarn_mappings": "1.20.1+build.10",
+    "loader_version": "0.20.1",
+    "loom_version": "1.9.2",
+    "fabric_api_version": "0.92.13+1.20.1",
+    "gradle": "8.11.1",
+    "jdkTested": "21.0.12.1",
+    "javaCompileRelease": 17
+  },
+  "paths": {
+    "templateDir": "template",
+    "renderScript": "render.ps1"
+  },
+  "placeholders": [
+    {
+      "token": "__MOD_NAME__",
+      "sourceField": "Request.modName",
+      "example": "XCL Test Mod",
+      "rule": "Display name. Single line. JSON-escaped automatically by render.ps1 inside .json files.",
+      "usedIn": [
+        "template/src/main/resources/fabric.mod.json",
+        "template/src/main/resources/assets/__MOD_ID__/lang/en_us.json",
+        "template/src/main/resources/assets/__MOD_ID__/lang/zh_cn.json",
+        "template/src/main/java/__PACKAGE_PATH__/__MAIN_CLASS__.java",
+        "template/LICENSE"
+      ]
+    },
+    {
+      "token": "__MOD_ID__",
+      "sourceField": "Request.modId",
+      "example": "xcltestmod",
+      "rule": "^[a-z][a-z0-9_-]{1,63}$ ; lowercase namespace; also used for assets folder, archives name and rootProject.name.",
+      "usedIn": [
+        "template/gradle.properties",
+        "template/settings.gradle",
+        "template/src/main/resources/fabric.mod.json",
+        "template/src/main/java/__PACKAGE_PATH__/__MAIN_CLASS__.java",
+        "directory names: assets/__MOD_ID__"
+      ]
+    },
+    {
+      "token": "__MOD_VERSION__",
+      "sourceField": "Request.modVersion",
+      "example": "1.0.0",
+      "rule": "Semver string; goes into gradle.properties as mod_version and is expanded to ${version} in fabric.mod.json.",
+      "usedIn": [
+        "template/gradle.properties"
+      ]
+    },
+    {
+      "token": "__MAVEN_GROUP__",
+      "sourceField": "Request.mavenGroup",
+      "example": "com.xcl.test",
+      "rule": "Java-style group (no spaces), e.g. com.example.",
+      "usedIn": [
+        "template/gradle.properties"
+      ]
+    },
+    {
+      "token": "__PACKAGE__",
+      "sourceField": "Request.packageName",
+      "example": "com.xcl.test.xcltestmod",
+      "rule": "Lowercase Java package; must match the directory path.",
+      "usedIn": [
+        "template/src/main/java/__PACKAGE_PATH__/__MAIN_CLASS__.java"
+      ]
+    },
+    {
+      "token": "__PACKAGE_PATH__",
+      "sourceField": "derived from Request.packageName",
+      "example": "com/xcl/test/xcltestmod",
+      "rule": "packageName with dots replaced by '/'. Used only as a directory name under template/src/main/java/.",
+      "usedIn": [
+        "directory: template/src/main/java/__PACKAGE_PATH__"
+      ]
+    },
+    {
+      "token": "__MAIN_CLASS__",
+      "sourceField": "Request.mainClass",
+      "example": "XclTestMod",
+      "rule": "PascalCase Java class name (no package). Source file is renamed to __MAIN_CLASS__.java.",
+      "usedIn": [
+        "template/src/main/java/__PACKAGE_PATH__/__MAIN_CLASS__.java"
+      ]
+    },
+    {
+      "token": "__MAIN_CLASS_FQN__",
+      "sourceField": "derived = packageName + '.' + mainClass",
+      "example": "com.xcl.test.xcltestmod.XclTestMod",
+      "rule": "Fully qualified entrypoint class written into fabric.mod.json entrypoints.main.",
+      "usedIn": [
+        "template/src/main/resources/fabric.mod.json"
+      ]
+    },
+    {
+      "token": "__MOD_DESCRIPTION__",
+      "sourceField": "Request.description",
+      "example": "XCL work test mod: validates the Fabric 1.20.1 template build.",
+      "rule": "Single-line description; JSON-escaped automatically by render.ps1 inside .json files.",
+      "usedIn": [
+        "template/src/main/resources/fabric.mod.json"
+      ]
+    }
+  ],
+  "derivedValues": {
+    "__PACKAGE_PATH__": "__PACKAGE__ with '.' -> '/'",
+    "__MAIN_CLASS_FQN__": "__PACKAGE__ + '.' + __MAIN_CLASS__"
+  },
+  "entrypoints": {
+    "main": "__MAIN_CLASS_FQN__"
+  },
+  "build": {
+    "command": "gradlew.bat build --no-daemon",
+    "runClient": "gradlew.bat runClient --no-daemon",
+    "jar": "build/libs/__MOD_ID__-__MOD_VERSION__.jar",
+    "wrapper": "Gradle 8.11.1 (bin distribution), wrapper jar/gradlew.bat copied from the Qt demo wrapper and verified by a real build."
+  },
+  "verifiedBuild": {
+    "date": "2026-12-27",
+    "os": "Windows",
+    "jdk": "JDK 21 (Gradle runtime); compile target 17",
+    "onlineColdBuild": {
+      "exitCode": 0
+    },
+    "offlineCleanBuild": {
+      "exitCode": 0
+    },
+    "notes": [
+      "Gradle wrapper uses a reachable mirror with the official Gradle 8.11.1 SHA-256 checksum.",
+      "Gradle 8.11.1 requires JAVA_HOME to point to JDK 17 or 21."
+    ]
+  }
+}

@@ -1,0 +1,67 @@
+# ---- build / IDE output ----
+build/
+dist/
+out/
+cmake-build-*/
+.vs/
+.idea/
+.vscode/
+*.user
+*.obj
+*.pdb
+*.exp
+*.lib
+*.ilk
+*.o
+*.a
+*.class
+*.dex
+
+# ---- runtime data ----
+data/
+docs/selftest/
+*.log
+selftest.log
+
+# ---- secrets / local config ----
+.env
+.env.*
+*.pem
+*.key
+*.pfx
+*.p12
+settings.ini
+accounts.json
+id_rsa*
+id_ed25519*
+
+# ---- binaries / archives ----
+*.exe
+*.dll
+*.so
+*.dylib
+*.apk
+*.ipa
+*.zip
+*.7z
+*.rar
+*.gguf
+*.safetensors
+*.bin
+*.pt
+*.pth
+*.onnx
+*.jar
+# Gradle wrapper jar is required to build generated Fabric mod projects.
+!resources/fabric-wrapper/gradle/wrapper/gradle-wrapper.jar
+!resources/fabric-template/template/gradle/wrapper/gradle-wrapper.jar
+
+# ---- Python ----
+__pycache__/
+*.pyc
+.venv/
+venv/
+
+# ---- misc ----
+.DS_Store
+Thumbs.db

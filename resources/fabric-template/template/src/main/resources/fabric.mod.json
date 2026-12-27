@@ -1,0 +1,21 @@
+{
+  "schemaVersion": 1,
+  "id": "__MOD_ID__",
+  "version": "${version}",
+  "name": "__MOD_NAME__",
+  "description": "__MOD_DESCRIPTION__",
+  "license": "MIT",
+  "icon": "assets/__MOD_ID__/icon.png",
+  "environment": "*",
+  "entrypoints": {
+    "main": [
+      "__MAIN_CLASS_FQN__"
+    ]
+  },
+  "depends": {
+    "fabricloader": ">=0.16.14",
+    "minecraft": "1.20.1",
+    "java": ">=17",
+    "fabric-api": "*"
+  }
+}

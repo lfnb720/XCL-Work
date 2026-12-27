@@ -1,0 +1,11 @@
+<RCC>
+    <qresource prefix="/">
+        <file alias="app.ico">res/app.ico</file>
+        <file alias="app.png">res/app.png</file>
+        <file alias="fabric-wrapper/gradlew">resources/fabric-wrapper/gradlew</file>
+        <file alias="fabric-wrapper/gradlew.bat">resources/fabric-wrapper/gradlew.bat</file>
+        <file alias="fabric-wrapper/gradle/wrapper/gradle-wrapper.jar">resources/fabric-wrapper/gradle/wrapper/gradle-wrapper.jar</file>
+        <file alias="fabric-wrapper/gradle/wrapper/gradle-wrapper.properties">resources/fabric-wrapper/gradle/wrapper/gradle-wrapper.properties</file>
+        <file alias="fabric-wrapper/mod-icon.png">resources/fabric-wrapper/mod-icon.png</file>
+    </qresource>
+</RCC>

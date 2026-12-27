@@ -1,0 +1,33 @@
+// XCL work 可执行文件图标与版本信息
+IDI_ICON1 ICON "app.ico"
+
+#include <winver.h>
+
+VS_VERSION_INFO VERSIONINFO
+ FILEVERSION 0,1,2,0
+ PRODUCTVERSION 0,1,2,0
+FILEFLAGSMASK 0x3fL
+FILEFLAGS 0x0L
+FILEOS VOS_NT_WINDOWS32
+FILETYPE VFT_APP
+FILESUBTYPE 0x0L
+BEGIN
+    BLOCK "StringFileInfo"
+    BEGIN
+        BLOCK "080404b0"
+        BEGIN
+            VALUE "CompanyName", "XCL work"
+            VALUE "FileDescription", "XCL work - XCL 开发者工作台"
+ VALUE "FileVersion", "0.1.2"
+            VALUE "InternalName", "XCL-Work"
+            VALUE "LegalCopyright", "XCL work"
+            VALUE "OriginalFilename", "XCL-Work.exe"
+            VALUE "ProductName", "XCL work"
+ VALUE "ProductVersion", "0.1.2"
+        END
+    END
+    BLOCK "VarFileInfo"
+    BEGIN
+        VALUE "Translation", 0x804, 1200
+    END
+END
